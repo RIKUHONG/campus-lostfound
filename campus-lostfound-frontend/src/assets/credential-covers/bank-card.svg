@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" fill="none" role="img" aria-labelledby="title description" font-family="Microsoft YaHei,PingFang SC,sans-serif">
+  <title id="title">银行卡类型示意</title>
+  <desc id="description">不含个人信息的银行卡示意封面；证件原图已保护，需本人核验。</desc>
+  <rect width="480" height="300" fill="#F8F5F0"/>
+  <circle cx="419" cy="40" r="108" fill="#F1EAE0"/>
+  <circle cx="50" cy="285" r="102" fill="#F1EAE0" fill-opacity=".65"/>
+  <rect x="105" y="64" width="276" height="172" rx="16" fill="#E9E0D2" fill-opacity=".7"/>
+<rect x="101" y="56" width="276" height="172" rx="16" fill="#FFFEFB" stroke="#E1D7C7" stroke-width="2"/>
+<path d="M281 56H361C370 56 377 63 377 72V228H281C309 166 319 113 281 56Z" fill="#F5EFE4"/>
+<text x="126" y="101" fill="#8D7046" font-size="20" font-weight="600">银行卡</text>
+<rect x="126" y="123" width="48" height="37" rx="7" fill="#E9D7AE" stroke="#CDB582" stroke-width="1.5"/>
+<path d="M142 123V160M158 123V160M126 136H142M158 136H174M126 148H142M158 148H174" stroke="#C2A874" stroke-width="1.5"/>
+<path d="M190 130C198 135 198 148 190 153M199 124C213 134 213 149 199 159" stroke="#BBA47C" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M129 185H350" stroke="#CCBA9D" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 10"/>
+<path d="M129 207H199" stroke="#E0D5C3" stroke-width="5" stroke-linecap="round"/>
+  <text x="240" y="267" text-anchor="middle" fill="#8D7046" fill-opacity=".8" font-size="15">原图已保护</text>
+</svg>

@@ -1,0 +1,124 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# Spring Boot 配置
+spring:
+  config:
+    import: "optional:file:./campus-lostfound-backend/application-local-secrets.yml,optional:file:./application-local-secrets.yml"
+  application:
+    name: lostfound-backend
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    url: jdbc:mysql://127.0.0.1:3306/lostfound?useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&serverTimezone=GMT%2b8&allowPublicKeyRetrieval=true
+
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+
+  mvc:
+    pathmatch:
+      matching-strategy: ANT_PATH_MATCHER
+
+  # 对话模型配置（Spring AI OpenAI 兼容接口，走硅基流动）
+  # 用途：AI 寻物助手多轮对话、匹配引擎语义打分、认领辅助比对、帮写描述
+  ai:
+    openai:
+      base-url: https://api.siliconflow.cn
+      api-key: ${SPRING_AI_OPENAI_API_KEY:}
+      embedding:
+        api-key: ${spring.ai.openai.api-key}
+        options:
+          model: BAAI/bge-large-zh-v1.5
+          dimensions: 1024
+      chat:
+        options:
+          model: deepseek-ai/DeepSeek-V4.1-Flash   # 对话推理模型
+          temperature: 0.7
+        completions-path: /v1/chat/completions
+
+# MyBatis Plus 配置
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.lostfound.project.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: AUTO
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# 日志配置
+logging:
+  level:
+    com.lostfound.project: debug
+    org.springframework.web: info
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n'
+
+# Knife4j Swagger 配置
+knife4j:
+  enable: true
+  setting:
+    language: zh-CN
+    enable-swagger-models: true
+    enable-document-manage: true
+    swagger-model-name: 实体类列表
+
+# 项目自定义配置
+project:
+  langchain4j:
+    api-key: ${spring.ai.openai.api-key}
+  jwt:
+    secret: ${PROJECT_JWT_SECRET}
+    expire-time: 7200000  # 2小时
+  file:
+    upload-path: ${PROJECT_UPLOAD_PATH:}
+    max-size: 100MB
+    allowed-types: jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx,txt
+
+  # 实物台账：逾期扫描 cron（每日 0 点；保管天数读 sys_config[depot.overdue.days]）
+  # dev 环境定时任务默认启用，测试逾期场景请调用 POST /depot/overdue-scan 手动触发
+  depot:
+    overdue-cron: 0 0 0 * * ?
+
+  # ==================== AI 能力配置（本项目专属） ====================
+  ai:
+    # 视觉多模态模型（与对话模型分开配置，供 VisionService 使用）
+    # 用途：物品照片识别（拾获招领/寻物启事/staff 台账入库共用一条识别链路）
+    # 调用方式：OpenAI 兼容 REST，图片以 image_url 内容块传入 /v1/chat/completions
+    vision:
+      base-url: https://api.siliconflow.cn
+      api-key: ${spring.ai.openai.api-key}
+      model: Qwen/Qwen3.6-35B-A3B        # 视觉多模态模型
+      temperature: 0.5
+      timeout-ms: 60000                   # 单次识别超时（毫秒）
+      max-tokens: 2000
+
+    # Bocha 联网搜索（可选能力，AI 寻物助手回答平台数据/指南覆盖不到的问题时联网补充，
+    # 如"身份证丢了除了平台还该做什么"；未命中站内语料时才触发）
+    bocha:
+      base-url: https://api.bochaai.com/v1/web-search
+      api-key: ${PROJECT_AI_BOCHA_API_KEY:}
+      timeout-ms: 30000
+      enabled: true
+
+    # AI 限流（内存限流器，按用户每分钟计数；视觉/匹配等重调用阈值放宽）
+    rate-limit:
+      chat-per-minute: 30          # 普通对话
+      vision-per-minute: 15        # 视觉识别
+      match-per-minute: 10         # 匹配分析

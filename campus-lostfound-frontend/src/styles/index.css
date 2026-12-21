@@ -1,0 +1,368 @@
+/* ============================================================
+   拾光寻物 · 全局样式与设计时基（Design Tokens）
+   品牌主色: 沉稳蓝 #2563EB；圆角统一 8~10px；动效 150~250ms ease-out
+   反卡片原则: 列表/消息/过程行直接长在底色上，分区用留白与
+   1px 极低透明度分隔线；结构化卡片用"淡卡片"（1px 浅边框、无阴影）
+   ============================================================ */
+
+:root {
+  --lf-primary: #2563eb;
+  --lf-primary-light: #3b82f6;
+  --lf-primary-bg: rgba(37, 99, 235, 0.06);
+  --lf-text: #1f2329;
+  --lf-text-secondary: #4e5561;
+  --lf-text-muted: rgba(31, 35, 41, 0.62);
+  --lf-border: #e5e6eb;
+  --lf-border-light: rgba(31, 35, 41, 0.08);
+  --lf-bg: #f5f6f8;
+  --lf-bg-soft: #fafbfc;
+  --lf-radius: 8px;
+  --lf-radius-lg: 10px;
+  --lf-transition: 180ms ease-out;
+}
+
+/* 重置样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--lf-bg);
+  color: var(--lf-text);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+#app {
+  height: 100%;
+}
+
+/* 通用类 */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+/* 文本类 */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+/* 次要信息（时间/来源/状态）统一用同色降透明度，不另配鲜艳颜色 */
+.text-muted { color: var(--lf-text-muted); }
+.text-secondary { color: var(--lf-text-secondary); }
+
+/* 间距类 */
+.mt-10 { margin-top: 10px; }
+.mt-20 { margin-top: 20px; }
+.mt-30 { margin-top: 30px; }
+.mb-10 { margin-bottom: 10px; }
+.mb-20 { margin-bottom: 20px; }
+.mb-30 { margin-bottom: 30px; }
+.ml-10 { margin-left: 10px; }
+.mr-10 { margin-right: 10px; }
+
+/* 淡卡片：结构化内容（匹配结果卡/物品卡/特征区）用 1px 浅边框，无阴影 */
+.card {
+  background: #fff;
+  border: 1px solid var(--lf-border-light);
+  border-radius: var(--lf-radius-lg);
+  padding: 20px;
+  transition: border-color var(--lf-transition), background-color var(--lf-transition);
+}
+
+.card:hover {
+  border-color: rgba(37, 99, 235, 0.28);
+}
+
+/* 无框区块：消息行、过程行、列表项直接长在底色上 */
+.bare-item {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+.bare-item:hover {
+  background: var(--lf-primary-bg);
+}
+
+/* 特征 chips：1px 浅边框小胶囊，不用实心色块 */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border: 1px solid var(--lf-border);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--lf-text-secondary);
+  background: transparent;
+  line-height: 1.6;
+}
+
+.chip-primary {
+  border-color: rgba(37, 99, 235, 0.35);
+  color: var(--lf-primary);
+}
+
+/* 状态胶囊：淡色描边小胶囊，tone 与 utils/itemStatus.js 的 meta.tone 对应 */
+.lf-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--lf-border);
+  border-radius: 999px;
+  padding: 0 10px;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--lf-text-muted);
+  white-space: nowrap;
+}
+
+.lf-status.tone-auditing {
+  color: #b45309;
+  border-color: rgba(180, 83, 9, 0.3);
+}
+
+.lf-status.tone-open {
+  color: var(--lf-primary);
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+.lf-status.tone-claiming {
+  color: #0e7490;
+  border-color: rgba(14, 116, 144, 0.3);
+}
+
+.lf-status.tone-returned {
+  color: #2f7d51;
+  border-color: rgba(47, 125, 81, 0.3);
+}
+
+.lf-status.tone-closed {
+  color: var(--lf-text-muted);
+}
+
+/* 拒绝/失败类状态（认领被拒等）：淡红描边，弱化使用 */
+.lf-status.tone-danger {
+  color: #c0402f;
+  border-color: rgba(192, 64, 47, 0.3);
+}
+
+/* 页面布局 */
+.page-container {
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.page-header {
+  margin-bottom: 20px;
+}
+
+.page-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--lf-text);
+  margin-bottom: 6px;
+}
+
+.page-subtitle {
+  font-size: 14px;
+  color: var(--lf-text-muted);
+}
+
+/* 表单样式 */
+.form-container {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.form-title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--lf-text);
+  margin-bottom: 30px;
+}
+
+/* 动画效果（克制：150~250ms ease-out） */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease-out;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-enter-active,
+.slide-leave-active {
+  transition: all 0.2s ease-out;
+}
+
+.slide-enter-from {
+  transform: translateX(-100%);
+}
+
+.slide-leave-to {
+  transform: translateX(100%);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 15px;
+  }
+
+  .page-container {
+    padding: 15px;
+  }
+
+  .form-container {
+    padding: 20px 15px;
+  }
+
+  .page-title {
+    font-size: 19px;
+  }
+
+  /* 弹窗宽度兜底：覆盖各组件内固定像素 width（如 860px/580px），小屏自动收缩防止横向溢出 */
+  .el-dialog {
+    width: 94% !important;
+    max-width: 94vw;
+    margin: 4vh auto !important;
+  }
+
+  .el-dialog__body {
+    max-height: 66vh;
+    overflow-y: auto;
+  }
+}
+
+/* 加载动画 */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--lf-text-muted);
+}
+
+/* 铃铛下拉浮层（挂在 body 上，需全局）：全出血列表区，由组件内部分区划线 */
+.notify-bell-popper.el-popover {
+  padding: 0;
+  min-width: 320px;
+}
+
+.empty-state .empty-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+  color: #c0c4cc;
+}
+
+.empty-state .empty-text {
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Element Plus 样式覆盖（对齐品牌色与圆角） */
+.el-button {
+  border-radius: var(--lf-radius);
+  font-weight: 500;
+  --el-button-primary-bg-color: var(--lf-primary);
+  --el-button-primary-border-color: var(--lf-primary);
+}
+
+.el-card {
+  border: 1px solid var(--lf-border-light);
+  border-radius: var(--lf-radius-lg);
+  box-shadow: none;
+}
+
+.el-input__inner,
+.el-textarea__inner,
+.el-select__wrapper {
+  border-radius: var(--lf-radius);
+}
+
+/* 输入框聚焦只变强调色细描边，不外发光 */
+.el-input__inner:focus,
+.el-textarea__inner:focus {
+  box-shadow: none;
+}
+
+.el-form-item__label {
+  font-weight: 500;
+  color: var(--lf-text-secondary);
+}
+
+/* Element Plus 主色覆盖为品牌蓝 */
+.el-button--primary {
+  --el-color-primary: var(--lf-primary);
+}
+
+:root {
+  --el-color-primary: #2563eb;
+  --el-color-primary-light-3: #5c8df2;
+  --el-color-primary-light-5: #8ab0f6;
+  --el-color-primary-light-7: #bcd1fa;
+  --el-color-primary-light-8: #d4e0fc;
+  --el-color-primary-light-9: #ecf1fe;
+  --el-color-primary-dark-2: #1d4fc4;
+  --el-border-radius-base: 8px;
+}

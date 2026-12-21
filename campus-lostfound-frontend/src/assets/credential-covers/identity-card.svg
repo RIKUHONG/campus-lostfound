@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" fill="none" role="img" aria-labelledby="title description" font-family="Microsoft YaHei,PingFang SC,sans-serif">
+  <title id="title">身份证类型示意</title>
+  <desc id="description">不含个人信息的身份证示意封面；证件原图已保护，需本人核验。</desc>
+  <rect width="480" height="300" fill="#F2F5F7"/>
+  <circle cx="419" cy="40" r="108" fill="#E7EDF2"/>
+  <circle cx="50" cy="285" r="102" fill="#E7EDF2" fill-opacity=".65"/>
+  <rect x="105" y="64" width="276" height="172" rx="16" fill="#DCE4EB" fill-opacity=".7"/>
+<rect x="101" y="56" width="276" height="172" rx="16" fill="white" stroke="#D2DEE7" stroke-width="2"/>
+<path d="M118 80H357" stroke="#DDE7EE" stroke-width="3" stroke-linecap="round"/>
+<text x="125" y="112" fill="#526E85" font-size="20" font-weight="600">身份证</text>
+<path d="M126 140H224M126 158H211M126 177H194" stroke="#D7E2EA" stroke-width="7" stroke-linecap="round"/>
+<rect x="267" y="104" width="82" height="89" rx="10" fill="#ECF1F5"/>
+<circle cx="308" cy="133" r="15" fill="#B2C3D1"/>
+<path d="M282 180C282 164 292 155 308 155C324 155 334 164 334 180" fill="#B2C3D1"/>
+<path d="M126 209H347" stroke="#C0CEDA" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 8"/>
+  <text x="240" y="267" text-anchor="middle" fill="#526E85" fill-opacity=".8" font-size="15">原图已保护</text>
+</svg>

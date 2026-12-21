@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" fill="none" role="img" aria-labelledby="title description" font-family="Microsoft YaHei,PingFang SC,sans-serif">
+  <title id="title">工作证类型示意</title>
+  <desc id="description">不含个人信息的工作证示意封面；证件原图已保护，需本人核验。</desc>
+  <rect width="480" height="300" fill="#F1F5F8"/>
+  <circle cx="419" cy="40" r="108" fill="#E4EDF3"/>
+  <circle cx="50" cy="285" r="102" fill="#E4EDF3" fill-opacity=".65"/>
+  <path d="M205 0L232 60H248L275 0" stroke="#A7BDCE" stroke-width="12" stroke-linejoin="round"/>
+<rect x="161" y="68" width="166" height="170" rx="14" fill="#D5E1EA" fill-opacity=".8"/>
+<rect x="157" y="61" width="166" height="170" rx="14" fill="white" stroke="#CCDCE7" stroke-width="2"/>
+<rect x="224" y="69" width="32" height="7" rx="3.5" fill="#B8CCDA"/>
+<text x="240" y="105" text-anchor="middle" fill="#55768D" font-size="20" font-weight="600">工作证</text>
+<rect x="213" y="120" width="54" height="55" rx="9" fill="#E9F0F5"/>
+<circle cx="240" cy="137" r="10" fill="#A8C0D2"/>
+<path d="M222 166C222 156 229 149 240 149C251 149 258 156 258 166" fill="#A8C0D2"/>
+<path d="M194 193H286M209 208H271" stroke="#D4E2EC" stroke-width="5" stroke-linecap="round"/>
+  <text x="240" y="267" text-anchor="middle" fill="#55768D" fill-opacity=".8" font-size="15">原图已保护</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" fill="none" role="img" aria-labelledby="title description" font-family="Microsoft YaHei,PingFang SC,sans-serif">
+  <title id="title">学生证类型示意</title>
+  <desc id="description">不含个人信息的学生证示意封面；证件原图已保护，需本人核验。</desc>
+  <rect width="480" height="300" fill="#F4F2F9"/>
+  <circle cx="419" cy="40" r="108" fill="#ECE8F5"/>
+  <circle cx="50" cy="285" r="102" fill="#ECE8F5" fill-opacity=".65"/>
+  <rect x="162" y="44" width="166" height="194" rx="13" fill="#DCD6EB" fill-opacity=".8"/>
+<rect x="154" y="38" width="166" height="194" rx="13" fill="#FDFBFF" stroke="#CFC5E3" stroke-width="2"/>
+<path d="M167 39H175V231H167C160 231 155 226 155 219V51C155 44 160 39 167 39Z" fill="#DDD5EC"/>
+<path d="M190 67H291" stroke="#DED7EC" stroke-width="3" stroke-linecap="round"/>
+<path d="M204 115L241 96L278 115L241 134L204 115Z" fill="#E0D8F0" stroke="#A293BD" stroke-width="2" stroke-linejoin="round"/>
+<path d="M220 125V141C232 148 250 148 262 141V125M276 117V142" stroke="#A293BD" stroke-width="2.5" stroke-linecap="round"/>
+<text x="241" y="183" text-anchor="middle" fill="#776393" font-size="23" font-weight="600" letter-spacing="4">学生证</text>
+<path d="M210 204H273" stroke="#D1C7E2" stroke-width="4" stroke-linecap="round"/>
+  <text x="240" y="267" text-anchor="middle" fill="#776393" fill-opacity=".8" font-size="15">原图已保护</text>
+</svg>

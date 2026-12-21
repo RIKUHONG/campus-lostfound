@@ -1,0 +1,25 @@
+# Local tools and observations
+.idea/
+agent-observation/
+*.log
+
+# Archives
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+
+# Dependencies and build output
+node_modules/
+dist/
+target/
+
+# Machine-specific credentials and uploads
+.env
+.env.*
+!.env.example
+application-local-secrets.yml
+/campus-lostfound-backend/uploads/*
+!/campus-lostfound-backend/uploads/demo/
